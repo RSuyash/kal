@@ -1,0 +1,19 @@
+#!/bin/bash
+# view-logs.skill
+# Description: View recent logs for a service
+# Usage: "Show me the logs" or "View logs for <service>"
+
+SERVICE=${1:-kal}
+
+echo "📋 Recent logs for: ${SERVICE}"
+echo "======================"
+echo ""
+
+if [[ "$SERVICE" == "kal" ]]; then
+    journalctl -u kal --no-pager -n 30
+else
+    journalctl -u "$SERVICE" --no-pager -n 30
+fi
+
+echo ""
+echo "✅ Showing last 30 log entries"

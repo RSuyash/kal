@@ -1,0 +1,25 @@
+#!/bin/bash
+# deploy.skill
+# Description: Deploy latest changes from git
+# Usage: "Deploy the latest changes" or "Deploy now"
+
+set -e
+
+echo "🚀 Starting deployment..."
+echo ""
+
+cd /opt/kal
+
+echo "1. Pulling latest changes..."
+git pull origin main
+
+echo ""
+echo "2. Restarting services..."
+systemctl restart kal
+
+echo ""
+echo "3. Checking status..."
+systemctl status kal --no-pager
+
+echo ""
+echo "✅ Deployment complete!"

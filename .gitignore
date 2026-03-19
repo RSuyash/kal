@@ -1,0 +1,48 @@
+# Kal - Personal AI Assistant
+
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Workspace (agent memory - keep private!)
+workspace/
+config/
+
+# Build artifacts
+dist/
+build/
+*.tar.gz
+
+# Docker
+.docker/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Secrets
+*.pem
+*.key
+.ssh/

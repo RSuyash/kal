@@ -1,0 +1,21 @@
+#!/bin/bash
+# restart-docker.skill
+# Description: Restart Docker containers
+# Usage: "Restart docker containers" or "Restart all containers"
+
+echo "🔄 Restarting Docker containers..."
+echo ""
+
+# List running containers
+echo "Current containers:"
+docker ps --format "table {{.Names}}\t{{.Status}}"
+echo ""
+
+# Restart all containers
+docker restart $(docker ps -q) 2>/dev/null || echo "No containers to restart"
+
+echo ""
+echo "✅ Containers restarted"
+echo ""
+echo "New status:"
+docker ps --format "table {{.Names}}\t{{.Status}}"
